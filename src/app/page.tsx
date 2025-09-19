@@ -45,16 +45,18 @@ export default function Home() {
   };
   
   const handleGestureAnalyzed = (analysis: { intensity: number; emotion: string }) => {
-    // For now, we just update the state. Later this could be more complex.
     setEmotion(analysis.emotion as Emotion);
     setIntensity(analysis.intensity);
     toast({
       title: "Gesture Analyzed",
       description: `Emotion set to ${analysis.emotion} with ${analysis.intensity}% intensity.`,
     });
-    // Switch back to the main emotion tab to see the result
-    setInputMode('emotion'); 
-    handleGenerateCode();
+    setInputMode('emotion');
+    
+    // Use a timeout to allow the tab to switch before generating code
+    setTimeout(() => {
+        handleGenerateCode();
+    }, 100);
   };
 
   const [backgroundClass, setBackgroundClass] = useState(emotionBackgrounds['Neutral']);

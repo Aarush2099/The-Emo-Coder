@@ -87,25 +87,25 @@ export default {
         },
         shake: {
           '0%, 100%': { transform: 'translateX(0)' },
-          '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-2px)' },
-          '20%, 40%, 60%, 80%': { transform: 'translateX(2px)' },
+          '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-3px) rotate(-1deg)' },
+          '20%, 40%, 60%, 80%': { transform: 'translateX(3px) rotate(1deg)' },
         },
         jitter: {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '15%': { transform: 'translate(-1px, 1px) skewX(-2deg)' },
-          '30%': { transform: 'translate(1px, -1px) skewX(2deg)' },
-          '45%': { transform: 'translate(-1px, -1px) skewX(-2deg)' },
-          '60%': { transform: 'translate(1px, 1px) skewX(2deg)' },
-          '75%': { transform: 'translate(-1px, 1px) skewX(-2deg)' },
-          '90%': { transform: 'translate(1px, -1px) skewX(2deg)' },
+          '0%, 100%': { transform: 'translate(0, 0) skewX(0)' },
+          '15%': { transform: 'translate(-2px, 2px) skewX(-3deg)' },
+          '30%': { transform: 'translate(2px, -2px) skewX(3deg)' },
+          '45%': { transform: 'translate(-2px, -2px) skewX(-3deg)' },
+          '60%': { transform: 'translate(2px, 2px) skewX(3deg)' },
+          '75%': { transform: 'translate(-2px, 2px) skewX(-3deg)' },
+          '90%': { transform: 'translate(2px, -2px) skewX(3deg)' },
         },
         glow: {
-          '0%, 100%': { textShadow: '0 0 5px currentColor, 0 0 10px currentColor' },
-          '50%': { textShadow: '0 0 10px currentColor, 0 0 20px currentColor' }
+          '0%, 100%': { textShadow: '0 0 8px currentColor, 0 0 15px currentColor' },
+          '50%': { textShadow: '0 0 15px currentColor, 0 0 30px currentColor' }
         },
         'slow-fade': {
-          '0%, 100%': { opacity: '0.7' },
-          '50%': { opacity: '0.4' }
+          '0%, 100%': { opacity: '0.8' },
+          '50%': { opacity: '0.5' }
         },
         flicker: {
             '0%': { opacity: '0.27861' }, '5%': { opacity: '0.34769' }, '10%': { opacity: '0.23604' },
@@ -120,10 +120,10 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        shake: 'shake 0.4s linear infinite',
-        jitter: 'jitter 0.2s linear infinite',
-        glow: 'glow 2.5s ease-in-out infinite',
-        'slow-fade': 'slow-fade 5s ease-in-out infinite',
+        shake: 'shake 0.3s linear infinite',
+        jitter: 'jitter 0.15s linear infinite',
+        glow: 'glow 2s ease-in-out infinite',
+        'slow-fade': 'slow-fade 6s ease-in-out infinite',
         flicker: 'flicker 0.15s infinite'
       },
     },

@@ -3,6 +3,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Emotion } from './emotion-selector';
+import { cn } from '@/lib/utils';
 
 interface CodeVisualizerProps {
   code: string | null;
@@ -11,18 +12,26 @@ interface CodeVisualizerProps {
   isLoading: boolean;
 }
 
-const emotionStyles: Record<Emotion, string> = {
-  Joy: 'text-yellow-300 animate-pulse',
-  Anger: 'text-red-400 animate-shake',
-  Sadness: 'text-blue-300 animate-slow-fade',
-  Neutral: 'text-gray-200',
-  Frustration: 'text-orange-400 animate-jitter',
-  Inspiration: 'text-purple-300 animate-glow',
-  Tiredness: 'text-slate-400 opacity-60',
+const emotionStyles: Record<Emotion, { base: string; intensity: string }> = {
+  Joy: { base: 'text-yellow-300', intensity: 'animate-pulse' },
+  Anger: { base: 'text-red-400', intensity: 'animate-shake' },
+  Sadness: { base: 'text-blue-300', intensity: 'animate-slow-fade' },
+  Neutral: { base: 'text-gray-200', intensity: '' },
+  Frustration: { base: 'text-orange-400', intensity: 'animate-jitter' },
+  Inspiration: { base: 'text-purple-300', intensity: 'animate-glow' },
+  Tiredness: { base: 'text-slate-400 opacity-60', intensity: 'animate-slow-fade' },
 };
 
-const CodeVisualizer = ({ code, emotion, isLoading }: CodeVisualizerProps) => {
-  const codeStyle = emotionStyles[emotion];
+const CodeVisualizer = ({ code, emotion, intensity, isLoading }: CodeVisualizerProps) => {
+  const styles = emotionStyles[emotion];
+  
+  // Apply intensity animation only if intensity is high enough
+  const codeStyle = cn(
+    styles.base,
+    intensity > 60 ? styles.intensity : ''
+  );
+  
+  const animationDuration = `${Math.max(0.2, 1.5 - intensity / 100)}s`;
 
   const renderContent = () => {
     if (isLoading) {
@@ -41,14 +50,17 @@ const CodeVisualizer = ({ code, emotion, isLoading }: CodeVisualizerProps) => {
       return (
         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
           <p className="text-lg">Awaiting Emotional Input</p>
-          <p className="text-sm">Select an emotion and intensity, then press "Capture Emotion".</p>
+          <p className="text-sm">Select an emotion or use the kinetic canvas.</p>
         </div>
       );
     }
 
     return (
       <pre className="h-full overflow-auto">
-        <code className={`font-code text-sm whitespace-pre-wrap ${codeStyle}`}>
+        <code
+          className={`font-code text-sm whitespace-pre-wrap ${codeStyle}`}
+          style={{ animationDuration }}
+        >
           {code}
         </code>
       </pre>

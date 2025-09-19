@@ -27,11 +27,10 @@ export const KineticInputCanvas = ({ onGestureAnalyzed, isLoading }: KineticInpu
     const canvas = canvasRef.current;
     const ctx = getCanvasContext();
     if (canvas && ctx) {
-      // Resize canvas to fit container
       const container = canvas.parentElement;
       if (container) {
           canvas.width = container.clientWidth;
-          canvas.height = 300; // or a value from props
+          canvas.height = 300;
       }
 
       ctx.strokeStyle = 'hsl(var(--primary))';
@@ -82,19 +81,20 @@ export const KineticInputCanvas = ({ onGestureAnalyzed, isLoading }: KineticInpu
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
     
+    let clientX, clientY;
     if ('touches' in e.nativeEvent && e.nativeEvent.touches.length > 0) {
-        return {
-            x: e.nativeEvent.touches[0].clientX - rect.left,
-            y: e.nativeEvent.touches[0].clientY - rect.top,
-        };
+        clientX = e.nativeEvent.touches[0].clientX;
+        clientY = e.nativeEvent.touches[0].clientY;
+    } else if ('clientX' in e.nativeEvent) {
+        clientX = e.nativeEvent.clientX;
+        clientY = e.nativeEvent.clientY;
+    } else {
+        return null;
     }
-    if ('clientX' in e.nativeEvent) {
-        return {
-            x: e.nativeEvent.clientX - rect.left,
-            y: e.nativeEvent.clientY - rect.top,
-        };
-    }
-    return null;
+    return {
+        x: clientX - rect.left,
+        y: clientY - rect.top,
+    };
   }
 
   const clearCanvas = () => {
@@ -116,30 +116,31 @@ export const KineticInputCanvas = ({ onGestureAnalyzed, isLoading }: KineticInpu
       return;
     }
 
-    // SIMULATED ANALYSIS: This is a placeholder for a real gesture analysis algorithm.
     let totalDistance = 0;
     for (let i = 1; i < strokeData.length; i++) {
         const dx = strokeData[i].x - strokeData[i-1].x;
         const dy = strokeData[i].y - strokeData[i-1].y;
         totalDistance += Math.sqrt(dx*dx + dy*dy);
     }
-    const duration = strokeData[strokeData.length-1].time - strokeData[0].time;
+    const duration = (strokeData[strokeData.length-1].time - strokeData[0].time) || 1; // prevent division by zero
     const speed = totalDistance / duration; // pixels per millisecond
 
-    // Map speed to intensity and emotion (very simplified)
-    const intensity = Math.min(100, Math.floor(speed * 100));
+    const intensity = Math.min(100, Math.floor(speed * 150));
     let emotion = 'Neutral';
-    if (intensity > 75) {
+    if (intensity > 80) {
         emotion = 'Anger';
-    } else if (intensity > 50) {
+    } else if (intensity > 60) {
         emotion = 'Frustration';
-    } else if (intensity > 25) {
+    } else if (intensity > 35) {
         emotion = 'Joy';
+    } else if (intensity > 15) {
+        emotion = 'Inspiration';
     } else {
         emotion = 'Sadness';
     }
     
     onGestureAnalyzed({ intensity, emotion });
+    clearCanvas();
   };
 
   return (
@@ -148,7 +149,7 @@ export const KineticInputCanvas = ({ onGestureAnalyzed, isLoading }: KineticInpu
         <CardTitle className="font-headline text-2xl">Kinetic Input Canvas</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-muted-foreground">Draw a gesture on the canvas below to express your emotion. Frantic scribbles for anger, smooth waves for calm.</p>
+        <p className="text-muted-foreground">Draw a gesture to express your emotion. Frantic scribbles for anger, smooth waves for calm.</p>
         <div className="rounded-lg border bg-background overflow-hidden cursor-crosshair">
           <canvas
             ref={canvasRef}
