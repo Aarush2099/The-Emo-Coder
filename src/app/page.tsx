@@ -33,7 +33,7 @@ export default function Home() {
     startTransition(async () => {
       const result = await getPseudoCode({ emotion, intensity });
       if (result.success) {
-        setGeneratedCode(result.code);
+        setGeneratedCode(result.code || null);
       } else {
         toast({
           variant: "destructive",
