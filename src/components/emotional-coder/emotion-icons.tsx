@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { PenTool } from 'lucide-react';
 
 interface EmotionIconProps extends React.SVGProps<SVGSVGElement> {
   emotion: string;
@@ -75,6 +76,10 @@ const EmotionIcon = ({ emotion, className, ...props }: EmotionIconProps) => {
                 <path d="m15 9-2 2-2-2" />
             </GlitchEffect>
         );
+      case 'Kinetic':
+        return (
+            <PenTool className={iconBaseClass} {...props} />
+        );
       case 'Neutral':
       default:
         return (
@@ -86,6 +91,10 @@ const EmotionIcon = ({ emotion, className, ...props }: EmotionIconProps) => {
         );
     }
   };
+
+  if (emotion === 'Kinetic') {
+    return renderIcon();
+  }
 
   return (
     <svg
