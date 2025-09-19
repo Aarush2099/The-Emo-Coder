@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Emotional Coder',
-  description: 'Translating emotions into code.',
+  title: 'Emo-Coder: The Sentient Syntax Weave',
+  description: 'Where emotion becomes the foundational structure of living code.',
 };
 
 export default function RootLayout({

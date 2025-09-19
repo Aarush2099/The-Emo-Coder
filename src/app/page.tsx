@@ -70,10 +70,10 @@ export default function Home() {
       <div className="w-full max-w-4xl space-y-8">
         <div className="text-center space-y-2">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-headline text-foreground/90 tracking-tighter">
-            The Psycho-Syntax Engine
+            Emo-Coder: The Sentient Syntax Weave
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Translating raw human emotion into visually expressive, chaotic code structures.
+            An interactive spectacle where code is not merely written, but felt into existence, creating living, adapting, and visually breathtaking digital artifacts.
           </p>
         </div>
 
