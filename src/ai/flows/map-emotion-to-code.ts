@@ -12,7 +12,7 @@ import {z} from 'genkit';
 
 const MapEmotionToCodeInputSchema = z.object({
   emotion: z
-    .string()
+    .enum(['Joy', 'Anger', 'Sadness', 'Neutral', 'Frustration', 'Inspiration', 'Tiredness'])
     .describe('The selected emotion (e.g., Joy, Anger, Sadness, Neutral, Frustration, Inspiration, Tiredness).'),
   intensity: z
     .number()

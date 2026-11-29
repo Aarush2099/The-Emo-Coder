@@ -12,7 +12,9 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GeneratePseudoCodeInputSchema = z.object({
-  emotion: z.string().describe('The selected emotion (e.g., Joy, Anger, Sadness, Neutral, Frustration, Inspiration, Tiredness).'),
+  emotion: z
+    .enum(['Joy', 'Anger', 'Sadness', 'Neutral', 'Frustration', 'Inspiration', 'Tiredness'])
+    .describe('The selected emotion (e.g., Joy, Anger, Sadness, Neutral, Frustration, Inspiration, Tiredness).'),
   intensity: z.number().min(0).max(100).describe('The intensity of the emotion (0-100).'),
 });
 export type GeneratePseudoCodeInput = z.infer<typeof GeneratePseudoCodeInputSchema>;
