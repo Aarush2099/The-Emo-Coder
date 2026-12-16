@@ -16,6 +16,8 @@ A Next.js app where you pick an emotion (or draw a kinetic gesture), set an inte
 
 ## Setup
 
+Prerequisite: Node.js 20 or newer.
+
 ```bash
 npm install
 npm run dev
