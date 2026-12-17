@@ -28,8 +28,8 @@ export const EmotionSelector = ({
 }: EmotionSelectorProps) => {
   return (
     <div className="space-y-8">
-      <div className="space-y-4">
-        <label className="text-lg font-medium text-foreground/80">Select Emotion</label>
+      <fieldset className="space-y-4">
+        <legend className="text-lg font-medium text-foreground/80">Select Emotion</legend>
         <div className="grid grid-cols-4 sm:grid-cols-7 gap-4">
           {emotions.map((emotion) => (
             <button
@@ -61,7 +61,7 @@ export const EmotionSelector = ({
             </button>
           ))}
         </div>
-      </div>
+      </fieldset>
 
       <div className="space-y-4">
         <label htmlFor="intensity-slider" className="text-lg font-medium text-foreground/80">
