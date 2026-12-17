@@ -23,7 +23,7 @@ npm install
 npm run dev
 ```
 
-The dev script uses port 9002. You will need whatever Gemini / Genkit credentials the `src/ai` and `src/lib/actions` code expects (use a local env file; do not commit secrets).
+The dev script uses port 9002. Set one of `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or `GOOGLE_GENAI_API_KEY` in `.env.local` before running the app; do not commit secrets.
 
 ## License
 
